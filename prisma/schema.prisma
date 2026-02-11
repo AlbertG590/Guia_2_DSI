@@ -7,6 +7,15 @@ datasource db {
   url      = "file:./dev.db"
 }
 
+model Tenant {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+}
+
 model User {
   id          Int      @id @default(autoincrement())
   email       String   @unique
@@ -15,10 +24,13 @@ model User {
   telephone   String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  role        Role     @default(USER)
+  role        String   @default("USER")
+
+  tenantId    Int
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
 }
 
-enum Role {
-  USER
-  ADMIN
+model TestMigration {
+  id   Int    @id @default(autoincrement())
+  name String
 }
